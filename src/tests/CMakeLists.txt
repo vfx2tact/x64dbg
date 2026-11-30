@@ -187,6 +187,7 @@ set(X64DBG_STANDARD_TESTS
     bp_unloaded_module
     trace_cmd_condition
     database_callbacks
+    branchexec_conditional
 )
 
 foreach(test_name IN LISTS X64DBG_STANDARD_TESTS)

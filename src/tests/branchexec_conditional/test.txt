@@ -1,0 +1,23 @@
+settingset Events, EntryBreakpoint, 0
+init tests/branchexec_conditional.exe
+bp branchexec_conditional:Ready
+run
+testassert cip == branchexec_conditional:Ready, "target reached Ready"
+
+_zf = 1
+testassert dis.branchexec(branchexec_conditional:gConditionalCode) == 1, "cmovz executes when ZF=1"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 3) == 1, "setz executes when ZF=1"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 6) == 1, "fcmove executes when ZF=1"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 8) == 0, "mov is not conditional"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + .10) == 1, "jz is taken when ZF=1"
+
+_zf = 0
+testassert dis.branchexec(branchexec_conditional:gConditionalCode) == 0, "cmovz does not execute when ZF=0"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 3) == 0, "setz does not execute when ZF=0"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 6) == 0, "fcmove does not execute when ZF=0"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + 8) == 0, "mov is not conditional"
+testassert dis.branchexec(branchexec_conditional:gConditionalCode + .10) == 0, "jz is not taken when ZF=0"
+
+bpd branchexec_conditional:Ready
+run
+testfinalize
